@@ -1,8 +1,29 @@
 import { Paper, Typography, TextField, Button, Stack } from "@mui/material";
 
 import AuthLayout from "../../components/layouts/AuthLayout";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
+import { loginSuccess } from "../../store/authSlice";
 
 function LoginPage() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    dispatch(
+      loginSuccess({
+        user: {
+          id: 1,
+          name: "Batul",
+          email: "test@gmail.com",
+        },
+        token: "dummy-token",
+      }),
+    );
+
+    navigate("/dashboard");
+  };
   return (
     <AuthLayout>
       <Paper
@@ -21,7 +42,7 @@ function LoginPage() {
 
           <TextField label="Password" type="password" fullWidth />
 
-          <Button variant="contained" size="large">
+          <Button variant="contained" onClick={handleLogin}>
             Login
           </Button>
         </Stack>
